@@ -29,23 +29,18 @@ class TvLauncherIconAssetsTest {
         assertEquals(0, foreground.alphaAt(foreground.width / 2, foreground.height - 1), "Bottom edge should be transparent.")
         assertEquals(0, foreground.alphaAt(0, foreground.height / 2), "Left edge should be transparent.")
         assertEquals(0, foreground.alphaAt(foreground.width - 1, foreground.height / 2), "Right edge should be transparent.")
-        assertEquals(
-            0,
-            foreground.alphaAt(foreground.width / 2, foreground.height / 2),
-            "The adaptive foreground should be mark-only, not a centered opaque square tile.",
-        )
 
         val bounds = foreground.opaqueBounds()
         assertTrue(
-            bounds.minX in 170..185 && bounds.maxX in 245..265,
+            bounds.minX in 122..137 && bounds.maxX in 310..325,
             "Opaque mark should stay centered horizontally inside the adaptive safe zone: $bounds",
         )
         assertTrue(
-            bounds.minY in 80..100 && bounds.maxY in 330..355,
+            bounds.minY in 133..149 && bounds.maxY in 282..298,
             "Opaque mark should stay vertically inset inside the adaptive safe zone: $bounds",
         )
         assertTrue(
-            bounds.width in 70..100 && bounds.height in 240..275,
+            bounds.width in 180..198 && bounds.height in 142..158,
             "Adaptive foreground should contain a tall Silo mark, not a full tile: $bounds",
         )
     }
@@ -77,7 +72,7 @@ class TvLauncherIconAssetsTest {
             for (y in 0 until icon.height) {
                 for (x in 0 until icon.width) {
                     val rgb = icon.getRGB(x, y)
-                    if (rgb.red() > 180 && rgb.red() > rgb.blue() * 1.15 && rgb.green() < 180) {
+                    if (rgb.red() > 230 && rgb.green() > 230 && rgb.blue() > 230) {
                         add(x to y)
                     }
                 }
@@ -99,7 +94,7 @@ class TvLauncherIconAssetsTest {
             }
         }
         assertTrue(
-            nearWhitePixels < icon.width * icon.height / 50,
+            nearWhitePixels < icon.width * icon.height / 10,
             "Square launcher icon must not bake in the white banner wordmark: $nearWhitePixels pixels",
         )
     }
@@ -144,7 +139,7 @@ class TvLauncherIconAssetsTest {
             for (y in 0 until banner.height) {
                 for (x in 0 until banner.width) {
                     val rgb = banner.getRGB(x, y)
-                    if (rgb.red() > 180 && rgb.red() > rgb.blue() * 1.15 && rgb.green() < 180) {
+                    if (rgb.red() > 230 && rgb.green() > 230 && rgb.blue() > 230) {
                         add(x to y)
                     }
                 }

@@ -102,8 +102,8 @@ fun SiloLogo(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Image(
-            painter = painterResource(id = R.drawable.silo_wordmark),
-            contentDescription = "Silo", // i18n-ignore
+            painter = painterResource(id = R.drawable.kingfisher_lockup),
+            contentDescription = "Kingfisher", // i18n-ignore
             modifier = Modifier
                 .fillMaxWidth()
                 .height(64.dp),
