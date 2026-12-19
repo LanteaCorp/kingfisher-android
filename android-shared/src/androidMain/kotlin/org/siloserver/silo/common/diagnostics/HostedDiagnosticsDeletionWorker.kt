@@ -19,6 +19,7 @@ class HostedDiagnosticsDeletionWorker(
     private val deleter: HostedDiagnosticsReportDeleter,
 ) : CoroutineWorker(appContext, params) {
     override suspend fun doWork(): Result {
+        if (!DIAGNOSTICS_ENABLED) return Result.success()
         var completedAll = true
         val reportIds = try {
             reports.hostedDeletionIntents()

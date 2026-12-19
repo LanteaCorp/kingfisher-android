@@ -294,7 +294,7 @@ val diagnosticsModule = module {
     }
     single<CoroutineScope>(DIAGNOSTICS_SCOPE) { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
     single<DiagnosticsCoordinator> {
-        DefaultDiagnosticsCoordinator(
+        if (!DIAGNOSTICS_ENABLED) InertDiagnosticsCoordinator else DefaultDiagnosticsCoordinator(
             scope = get(DIAGNOSTICS_SCOPE),
             identity = get(),
             identityTransitions = get(),

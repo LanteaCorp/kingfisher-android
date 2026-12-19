@@ -1,0 +1,73 @@
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.provider.ListProperty
+import org.gradle.api.tasks.*
+
+def brandName = 'Kingfisher'
+def upstreamName = 'Silo'
+def keepResourceNames = ['profiles_farm_silo']
+def keepPhrases = [
+    'Built on Silo', 'fork of Silo', 'based on Silo', 'Silo Media', 'upstream Silo', 'Silo project',
+]
+
+@CacheableTask
+abstract class KingfisherBrandCatalogsTask extends DefaultTask {
+    @InputDirectory @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getSourceRes()
+    @Input abstract ListProperty<String> getFrom()
+    @Input abstract ListProperty<String> getKeepNames()
+    @Input abstract ListProperty<String> getKeepPhrases()
+    @Input abstract org.gradle.api.provider.Property<String> getTo()
+    @OutputDirectory abstract DirectoryProperty getOutputRes()
+
+    @TaskAction
+    void brand() {
+        def element = ~/(?s)<!--.*?-->|(<(string|item)\b[^>]*>)(.*?)(<\/\2>)/
+        def nameAttr = ~/\bname="([^"]*)"/
+        def from = getFrom().get()[0]
+        def to = getTo().get()
+        def phrases = getKeepPhrases().get()
+        def out = getOutputRes().get().asFile
+        out.deleteDir()
+        getSourceRes().get().asFile.listFiles().findAll { it.directory && it.name.startsWith('values') }.each { dir ->
+            def src = new File(dir, 'strings_catalog.xml')
+            if (!src.file) return
+            def m = element.matcher(src.getText('UTF-8'))
+            def sb = new StringBuffer()
+            while (m.find()) {
+                def r = m.group(0)
+                if (m.group(1) != null) {
+                    def n = nameAttr.matcher(m.group(1))
+                    def skip = m.group(2) == 'string' && n.find() && n.group(1) in getKeepNames().get()
+                    if (!skip) {
+                        def body = m.group(3)
+                        phrases.eachWithIndex { p, i -> body = body.replace(p, "\u0000${i}\u0000") }
+                        body = body.replace(from, to)
+                        phrases.eachWithIndex { p, i -> body = body.replace("\u0000${i}\u0000", p) }
+                        r = m.group(1) + body + m.group(4)
+                    }
+                }
+                m.appendReplacement(sb, java.util.regex.Matcher.quoteReplacement(r))
+            }
+            m.appendTail(sb)
+            new File(out, dir.name).mkdirs()
+            new File(out, "${dir.name}/strings_catalog.xml").setText(sb.toString(), 'UTF-8')
+        }
+    }
+}
+
+pluginManager.withPlugin('com.android.library') {
+    def brandTask = tasks.register('brandStringCatalogs', KingfisherBrandCatalogsTask) {
+        it.sourceRes.set(layout.projectDirectory.dir('src/androidMain/res'))
+        it.from.add(upstreamName)
+        it.to.set(brandName)
+        it.keepNames.addAll(keepResourceNames)
+        it.keepPhrases.addAll(keepPhrases)
+        it.outputRes.set(layout.buildDirectory.dir('generated/kingfisher/res'))
+    }
+    extensions.getByName('androidComponents').with { components ->
+        components.onVariants(components.selector().all()) { variant ->
+            variant.sources.res.addGeneratedSourceDirectory(brandTask) { it.outputRes }
+        }
+    }
+}

@@ -109,7 +109,7 @@ class RemotePlaybackIdentityManager(
         val serverUrl = resolveServerUrl(offer)
         val capability = deviceLoginApi.remotePlaybackCapabilityAt(serverUrl).successOrThrow()
         require(capability.remotePlaybackHandoff && SiloCastProtocol.version in capability.protocolVersions) {
-            "The phone's Silo server does not support remote playback handoff."
+            "The phone's Kingfisher server does not support remote playback handoff."
         }
 
         val started = deviceLoginApi.startRemotePlaybackAt(
@@ -330,7 +330,7 @@ class RemotePlaybackIdentityManager(
                     // The phone vouches for its addresses, so another server
                     // answering at one ends the handoff. A saved address of
                     // this TV's alone may since point elsewhere; it is skipped.
-                    if (candidate == offered || candidate !in saved) error("The phone's server address reached a different Silo server.")
+                    if (candidate == offered || candidate !in saved) error("The phone's server address reached a different Kingfisher server.")
                 }
                 // Reachable, but it can't prove who it is: only the phone's
                 // own address is trusted that way, as before.

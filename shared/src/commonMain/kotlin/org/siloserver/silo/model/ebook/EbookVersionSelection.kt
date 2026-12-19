@@ -76,7 +76,7 @@ fun ebookFormatSupport(formatKey: String?): EbookFormatSupport {
             key = normalizedKey,
             readMode = EbookReadMode.InApp,
             displayName = displayName,
-            reason = "$displayName can be read in Silo.",
+            reason = "$displayName can be read in Kingfisher.",
         )
         "cbr", "mobi", "azw", "azw3" -> EbookFormatSupport(
             key = normalizedKey,
@@ -235,7 +235,7 @@ fun ReaderVersionTarget.promotedForKindleConversion(available: Boolean): ReaderV
     return copy(
         support = support.copy(
             readMode = EbookReadMode.InApp,
-            reason = "${support.displayName} is converted to EPUB by the server and read in Silo.",
+            reason = "${support.displayName} is converted to EPUB by the server and read in Kingfisher.",
         ),
         format = BookFormat.Epub,
     )

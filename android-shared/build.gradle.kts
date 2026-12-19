@@ -130,6 +130,8 @@ kotlin {
     }
 }
 
+apply(from = "../kingfisher-branding.gradle")
+
 android {
     namespace = "org.siloserver.silo.common"
     compileSdk = 36

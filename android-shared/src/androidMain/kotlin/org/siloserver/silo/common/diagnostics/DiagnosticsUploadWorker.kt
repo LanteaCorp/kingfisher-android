@@ -16,6 +16,7 @@ class DiagnosticsUploadWorker(
     private val coordinator: DiagnosticsCoordinator,
 ) : CoroutineWorker(appContext, params) {
     override suspend fun doWork(): Result {
+        if (!DIAGNOSTICS_ENABLED) return Result.success()
         val reportId = inputData.getString(KEY_REPORT_ID)?.takeIf(String::isNotBlank)
             ?: return Result.failure()
         coordinator.start()

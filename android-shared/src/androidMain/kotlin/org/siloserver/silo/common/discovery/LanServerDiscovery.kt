@@ -271,7 +271,7 @@ class LanServerDiscovery(
             if (probe !is ServerIdentityProbe.Identity || probe.serverId != entry.serverId) continue
             val name = withTimeoutOrNull(PROBE_TIMEOUT_MS) { fetchName(origin) }?.trim()?.takeIf { it.isNotEmpty() }
                 ?: entry.instanceName.trim().takeIf { it.isNotEmpty() }
-                ?: "Silo"
+                ?: "Kingfisher"
             return DiscoveredServer(serverId = probe.serverId, name = name, url = origin)
         }
         return null

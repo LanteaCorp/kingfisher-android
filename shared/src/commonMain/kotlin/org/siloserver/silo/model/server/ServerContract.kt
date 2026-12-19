@@ -28,7 +28,7 @@ enum class ServerContract {
     companion object {
         /** The one message for [UPDATE_REQUIRED], in English for logs. */
         const val UPDATE_REQUIRED_MESSAGE: String =
-            "This server runs an older Silo release that this app no longer supports. Update the server, then try again."
+            "This server runs an older Kingfisher release that this app no longer supports. Update the server, then try again."
 
         /** What a screen shows for [UPDATE_REQUIRED]. */
         val UPDATE_REQUIRED_TEXT: UiText = UiText.Key(SharedString.ServerUpdateRequired)

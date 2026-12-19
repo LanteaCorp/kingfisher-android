@@ -31,7 +31,7 @@ import org.siloserver.silo.network.SiloJson
 import org.siloserver.silo.network.createPlatformHttpClient
 import org.siloserver.silo.network.httpOrigin
 
-const val DEFAULT_HOSTED_DIAGNOSTICS_BASE_URL = "https://diagnostics.siloserver.org"
+const val DEFAULT_HOSTED_DIAGNOSTICS_BASE_URL = "https://diagnostics.invalid"
 
 /**
  * Builds the public collector transport without installing SiloAuthPlugin, cookies,

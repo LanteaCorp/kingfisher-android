@@ -727,9 +727,9 @@ internal object TvPlayerErrors {
     const val DAMAGED_VIDEO = "This video file appears to be damaged. Try another version or report the problem to your server administrator."
     const val PLAYBACK_FAILED = "Playback failed. Please try again."
     const val SEEK_FAILED = "Couldn't seek. Please try again."
-    const val RECOVERY_UNSUPPORTED = "This Silo server must be updated to support playback recovery."
+    const val RECOVERY_UNSUPPORTED = "This Kingfisher server must be updated to support playback recovery."
     const val STOPPED_RESPONDING = "Playback stopped responding. Press Back and try again."
-    const val SEEK_UNSUPPORTED = "This Silo server does not support reliable seeking."
+    const val SEEK_UNSUPPORTED = "This Kingfisher server does not support reliable seeking."
     const val SEEK_CHANGED_VERSION = "Seek recovery tried to change the selected media version."
 
     // Written as literals at their `fail(...)` calls, which source tests pin.
@@ -743,7 +743,7 @@ internal object TvPlayerErrors {
     const val NO_PROFILE = "No active profile selected"
     const val NOT_AUTHENTICATED = "Not authenticated"
     const val VIEWER_CHANGED_BEFORE_ADMISSION = "The metadata viewer changed before playback admission."
-    const val SERVER_UPGRADE_MEDIA3 = "This Silo server must be updated to support the Media3 playback protocol."
+    const val SERVER_UPGRADE_MEDIA3 = "This Kingfisher server must be updated to support the Media3 playback protocol."
     const val VIEWER_CHANGED_AFTER_ADMISSION = "The metadata viewer changed after playback admission."
     const val WATCH_PARTY_VERSION_MISMATCH = "The server offered a different version than the Watch Party's."
     const val SUPERSEDED = "Playback start was superseded."

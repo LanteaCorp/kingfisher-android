@@ -69,7 +69,7 @@ import org.siloserver.silo.model.settings.QualityChoices
 import org.siloserver.silo.model.settings.SettingKeys
 
 /** Silo's privacy policy, linked from About and from Diagnostics. */
-internal const val SILO_PRIVACY_POLICY_URL = "https://siloserver.org/privacy"
+internal const val SILO_PRIVACY_POLICY_URL = "https://kingfisherserver.com/privacy"
 
 /**
  * The Settings overview, laid out like the Apple apps' (silo-apple

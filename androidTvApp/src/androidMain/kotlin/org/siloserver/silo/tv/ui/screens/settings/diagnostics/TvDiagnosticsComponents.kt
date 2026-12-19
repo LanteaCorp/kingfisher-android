@@ -129,4 +129,4 @@ internal fun tvFormatShortDateTime(epochMs: Long): String =
  * Shown as footer text, and as a QR the viewer can scan from the pane's
  * Privacy Policy row.
  */
-internal const val PRIVACY_POLICY_URL = "https://siloserver.org/privacy"
+internal const val PRIVACY_POLICY_URL = "https://kingfisherserver.com/privacy"

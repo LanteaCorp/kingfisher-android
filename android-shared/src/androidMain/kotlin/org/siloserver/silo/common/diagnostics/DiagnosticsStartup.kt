@@ -8,9 +8,11 @@ import android.util.Log
  * pre-Koin; coordinator startup stays post-Koin, and neither can make the app
  * fail to launch.
  */
+const val DIAGNOSTICS_ENABLED = false
+
 object DiagnosticsStartup {
     fun installCrashCapture(context: Context): Result<Unit> =
-        installCrashCapture(context, CrashCapture::install)
+        if (!DIAGNOSTICS_ENABLED) Result.success(Unit) else installCrashCapture(context, CrashCapture::install)
 
     internal fun installCrashCapture(
         context: Context,
@@ -19,7 +21,7 @@ object DiagnosticsStartup {
         .onFailure { Log.w(TAG, "Crash capture init failed", it) }
 
     fun startCoordinator(provider: () -> DiagnosticsCoordinator): Result<Unit> =
-        startCoordinatorAction { provider().start() }
+        if (!DIAGNOSTICS_ENABLED) Result.success(Unit) else startCoordinatorAction { provider().start() }
 
     internal fun startCoordinatorAction(action: () -> Unit): Result<Unit> =
         runCatching(action)

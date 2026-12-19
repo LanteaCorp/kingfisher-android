@@ -722,7 +722,7 @@ internal object MobilePlayerStartErrors {
     const val NO_PROFILE = "No active profile selected"
     const val NOT_AUTHENTICATED = "Not authenticated"
     const val VIEWER_CHANGED_BEFORE_ADMISSION = "The metadata viewer changed before playback admission."
-    const val SERVER_UPGRADE_MEDIA3 = "This Silo server must be updated to support the Media3 playback protocol."
+    const val SERVER_UPGRADE_MEDIA3 = "This Kingfisher server must be updated to support the Media3 playback protocol."
     const val VIEWER_CHANGED_AFTER_ADMISSION = "The metadata viewer changed after playback admission."
     const val WATCH_PARTY_VERSION_MISMATCH = "The server offered a different version than the Watch Party's."
     const val SUPERSEDED = "Playback start was superseded."
